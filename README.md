@@ -47,5 +47,6 @@ pnpm install
 - [Hexagonal architecture](documentation/hexagonal-architecture.md)
 - [Approval Testing](documentation/approval-testing.md)
 - [Property Based Testing](documentation/property-based-testing.md)
+- [rest-page](documentation/rest-page.md)
 
 <!-- seed4j-needle-documentation -->
