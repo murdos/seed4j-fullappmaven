@@ -44,5 +44,6 @@ pnpm install
 - [Logs Spy](documentation/logs-spy.md)
 - [CORS configuration](documentation/cors-configuration.md)
 - [sonar](documentation/sonar.md)
+- [Hexagonal architecture](documentation/hexagonal-architecture.md)
 
 <!-- seed4j-needle-documentation -->
