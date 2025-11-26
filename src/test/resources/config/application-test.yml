@@ -10,6 +10,8 @@ spring:
     password: ''
     url: jdbc:tc:postgresql:18.1:///fullappmaven?TC_TMPFS=/testtmpfs:rw
     username: fullappmaven
+  liquibase:
+    contexts: test
 server:
   port: 0
 application:
