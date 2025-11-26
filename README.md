@@ -35,6 +35,10 @@ pnpm install
 ./mvnw
 ```
 
+```bash
+docker compose -f src/main/docker/postgresql.yml up -d
+```
+
 
 <!-- seed4j-needle-startupCommand -->
 
@@ -58,5 +62,6 @@ pnpm install
 - [JWT basic auth](documentation/jwt-basic-auth.md)
 - [Cucumber](documentation/cucumber.md)
 - [Cucumber authentication](documentation/cucumber-authentication.md)
+- [PostgreSQL](documentation/postgresql.md)
 
 <!-- seed4j-needle-documentation -->
