@@ -68,3 +68,5 @@ application:
         port: 5000
         ring-buffer-size: 8192
         shutdown_grace_period: PT1M
+  security:
+    jwt-base64-secret: NmE2NDhmMmQ5OWQzYzk4NmE4NjNlMmQzNmU3ZTU4ZDY2MmUxOWEwZGI4YTk4NDY0MTk4MmQyMWZlNDNlM2FjYg==
