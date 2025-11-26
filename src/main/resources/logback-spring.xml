@@ -34,6 +34,8 @@
   <logger name="org.springframework.security" level="WARN" />
   <logger name="io.swagger.v3.core.converter.ModelConverterContextImpl" level="WARN" />
   <logger name="org.postgresql" level="WARN" />
+  <logger name="org.hibernate.orm" level="WARN" />
+  <logger name="org.hibernate.ejb.HibernatePersistence" level="OFF" />
   <!-- seed4j-needle-logback-add-log -->
 
   <root level="${log.level}">
