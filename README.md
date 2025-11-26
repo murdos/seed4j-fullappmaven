@@ -51,5 +51,6 @@ pnpm install
 - [Rest pagination](documentation/rest-pagination.md)
 - [Jpa pages](documentation/jpa-pages.md)
 - [Dev tools](documentation/dev-tools.md)
+- [Application errors](documentation/application-errors.md)
 
 <!-- seed4j-needle-documentation -->
