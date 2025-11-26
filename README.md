@@ -64,5 +64,6 @@ docker compose -f src/main/docker/postgresql.yml up -d
 - [Cucumber authentication](documentation/cucumber-authentication.md)
 - [PostgreSQL](documentation/postgresql.md)
 - [Kipe expression](documentation/kipe-expression.md)
+- [Kipe authorization](documentation/kipe-authorization.md)
 
 <!-- seed4j-needle-documentation -->
