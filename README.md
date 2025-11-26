@@ -65,5 +65,6 @@ docker compose -f src/main/docker/postgresql.yml up -d
 - [PostgreSQL](documentation/postgresql.md)
 - [Kipe expression](documentation/kipe-expression.md)
 - [Kipe authorization](documentation/kipe-authorization.md)
+- [Sample](documentation/sample.md)
 
 <!-- seed4j-needle-documentation -->
