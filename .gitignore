@@ -140,3 +140,4 @@ src/test/resources/**/*.received.txt
 # JQwik
 .jqwik-database
 infinitest.filters
+.tikui-cache

@@ -9,6 +9,8 @@
     "node": ">=24"
   },
   "scripts": {
+    "build:tikui": "tikui-core build",
+    "dev:tikui": "tikui-core serve",
     "build": "npm-run-all build:*",
     "build:tsc": "vue-tsc -p tsconfig.build.json --noEmit",
     "build:vite": "vite build --emptyOutDir",
@@ -27,6 +29,13 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@prettier/plugin-pug": "3.4.2",
+    "sass": "1.93.3",
+    "stylelint": "16.25.0",
+    "stylelint-config-concentric-order": "5.2.1",
+    "stylelint-config-standard-scss": "16.0.0",
+    "stylelint-order": "7.0.0",
+    "tikuidoc-tikui": "9.0.0",
     "@vitejs/plugin-vue": "6.0.1",
     "@vue/test-utils": "2.4.6",
     "@vue/tsconfig": "0.8.1",
@@ -58,6 +67,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@tikui/core": "7.0.0",
     "vue": "3.5.23",
     "axios": "1.13.2",
     "piqure": "2.1.2"
