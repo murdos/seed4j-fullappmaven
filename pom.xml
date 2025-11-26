@@ -124,6 +124,7 @@
     <os-maven-plugin.version>1.7.1</os-maven-plugin.version>
     <commons-lang3.version>3.19.0</commons-lang3.version>
     <openapi-maven-plugin.version>0.0.27</openapi-maven-plugin.version>
+    <openapi-backwards-compat-maven-plugin.version>1.0.3</openapi-backwards-compat-maven-plugin.version>
   </properties>
 
   <build>
@@ -399,6 +400,21 @@
             </apis>
           </configuration>
         </plugin>
+        <plugin>
+          <groupId>io.kemtoa.openapi</groupId>
+          <artifactId>openapi-backwards-compat-maven-plugin</artifactId>
+          <version>${openapi-backwards-compat-maven-plugin.version}</version>
+          <executions>
+            <execution>
+              <goals>
+                <goal>backwards-compatibility-check</goal>
+              </goals>
+            </execution>
+          </executions>
+          <configuration>
+            <openApiSourceDir>${project.build.directory}</openApiSourceDir>
+          </configuration>
+        </plugin>
       </plugins>
     </pluginManagement>
     <plugins>
@@ -515,6 +531,10 @@
       <plugin>
         <groupId>io.github.kbuntrock</groupId>
         <artifactId>openapi-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>io.kemtoa.openapi</groupId>
+        <artifactId>openapi-backwards-compat-maven-plugin</artifactId>
       </plugin>
     </plugins>
     <defaultGoal>spring-boot:run</defaultGoal>
