@@ -24,5 +24,6 @@
   <logger name="liquibase" level="WARN" />
   <logger name="LiquibaseSchemaResolver" level="INFO" />
   <logger name="com.zaxxer.hikari" level="WARN" />
+  <logger name="org.ehcache" level="WARN" />
   <!-- seed4j-needle-logback-add-log -->
 </configuration>

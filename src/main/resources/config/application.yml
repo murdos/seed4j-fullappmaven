@@ -116,6 +116,10 @@ application:
       font-src ''self'' data: https://fonts.gstatic.com;'
     remember-me-token-validity: P365D
     token-validity: P1D
+  cache:
+    ehcache:
+      max-entries: 100
+      time-to-live-seconds: 3600
 springdoc:
   enable-native-support: true
   swagger-ui:
