@@ -81,3 +81,9 @@ application:
       font-src ''self'' data: https://fonts.gstatic.com;'
     remember-me-token-validity: P365D
     token-validity: P1D
+springdoc:
+  enable-native-support: true
+  swagger-ui:
+    operationsSorter: alpha
+    tagsSorter: alpha
+    tryItOutEnabled: true

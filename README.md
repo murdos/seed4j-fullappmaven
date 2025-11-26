@@ -25,6 +25,7 @@ pnpm install
 ## Local environment
 
 - [Local server](http://localhost:8081)
+- [Local API doc](http://localhost:8081/swagger-ui.html)
 
 <!-- seed4j-needle-localEnvironment -->
 
