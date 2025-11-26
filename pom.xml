@@ -282,6 +282,7 @@
     <cucumber.version>7.31.0</cucumber.version>
     <testcontainers.version>2.0.2</testcontainers.version>
     <liquibase.version>4.33.0</liquibase.version>
+    <liquibase-linter-maven-plugin.version>0.15.1</liquibase-linter-maven-plugin.version>
   </properties>
   <profiles>
     <profile>
@@ -659,6 +660,22 @@
             </attributes>
           </configuration>
         </plugin>
+        <plugin>
+          <groupId>io.github.liquibase-linter</groupId>
+          <artifactId>liquibase-linter-maven-plugin</artifactId>
+          <version>${liquibase-linter-maven-plugin.version}</version>
+          <executions>
+            <execution>
+              <goals>
+                <goal>check</goal>
+              </goals>
+            </execution>
+          </executions>
+          <configuration>
+            <changeLogFile>src/main/resources/config/liquibase/master.xml</changeLogFile>
+            <configurationFile>src/test/resources/config/liquibase/liquibase-linter.jsonc</configurationFile>
+          </configuration>
+        </plugin>
       </plugins>
     </pluginManagement>
     <plugins>
@@ -835,6 +852,10 @@
       <plugin>
         <groupId>org.asciidoctor</groupId>
         <artifactId>asciidoctor-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>io.github.liquibase-linter</groupId>
+        <artifactId>liquibase-linter-maven-plugin</artifactId>
       </plugin>
     </plugins>
     <defaultGoal>spring-boot:run</defaultGoal>
