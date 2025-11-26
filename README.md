@@ -53,5 +53,6 @@ pnpm install
 - [Dev tools](documentation/dev-tools.md)
 - [Application errors](documentation/application-errors.md)
 - [Caffeine](documentation/caffeine.md)
+- [Front hexagonal architecture](documentation/front-hexagonal-architecture.md)
 
 <!-- seed4j-needle-documentation -->
