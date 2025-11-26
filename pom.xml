@@ -131,6 +131,7 @@
     <openapi-maven-plugin.version>0.0.27</openapi-maven-plugin.version>
     <openapi-backwards-compat-maven-plugin.version>1.0.3</openapi-backwards-compat-maven-plugin.version>
     <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
+    <jib-maven-plugin.version>3.4.6</jib-maven-plugin.version>
   </properties>
 
   <build>
@@ -541,6 +542,50 @@
       <plugin>
         <groupId>io.kemtoa.openapi</groupId>
         <artifactId>openapi-backwards-compat-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>com.google.cloud.tools</groupId>
+        <artifactId>jib-maven-plugin</artifactId>
+        <version>${jib-maven-plugin.version}</version>
+        <configuration>
+          <from>
+            <image>eclipse-temurin:25-jre-jammy</image>
+            <platforms>
+              <platform>
+                <architecture>amd64</architecture>
+                <os>linux</os>
+              </platform>
+            </platforms>
+          </from>
+          <to>
+            <image>fullappmaven:latest</image>
+          </to>
+          <container>
+            <entrypoint>
+              <shell>bash</shell>
+              <option>-c</option>
+              <arg>/entrypoint.sh</arg>
+            </entrypoint>
+            <ports>
+              <port>8081</port>
+            </ports>
+            <environment>
+              <SPRING_OUTPUT_ANSI_ENABLED>ALWAYS</SPRING_OUTPUT_ANSI_ENABLED>
+              <SEED4J_SLEEP>0</SEED4J_SLEEP>
+            </environment>
+            <creationTime>USE_CURRENT_TIMESTAMP</creationTime>
+            <user>1000</user>
+          </container>
+          <extraDirectories>
+            <paths>src/main/docker/jib</paths>
+            <permissions>
+              <permission>
+                <file>/entrypoint.sh</file>
+                <mode>755</mode>
+              </permission>
+            </permissions>
+          </extraDirectories>
+        </configuration>
       </plugin>
     </plugins>
     <defaultGoal>spring-boot:run</defaultGoal>
