@@ -3,3 +3,10 @@ logging:
     com:
       seed4j:
         fullappmaven: DEBUG
+management:
+  endpoints:
+    access:
+      default: unrestricted
+    web:
+      exposure:
+        include: '*'
