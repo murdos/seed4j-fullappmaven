@@ -49,5 +49,6 @@ pnpm install
 - [Property Based Testing](documentation/property-based-testing.md)
 - [rest-page](documentation/rest-page.md)
 - [Rest pagination](documentation/rest-pagination.md)
+- [Jpa pages](documentation/jpa-pages.md)
 
 <!-- seed4j-needle-documentation -->
