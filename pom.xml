@@ -41,6 +41,11 @@
         <artifactId>jqassistant-jmolecules-plugin</artifactId>
         <version>${jqassistant-jmolecules-plugin.version}</version>
       </dependency>
+      <dependency>
+        <groupId>org.jqassistant.plugin</groupId>
+        <artifactId>jqassistant-spring-plugin</artifactId>
+        <version>${jqassistant-spring-plugin.version}</version>
+      </dependency>
     </dependencies>
   </dependencyManagement>
   <dependencies>
@@ -184,6 +189,7 @@
     <asciidoctor-maven-plugin.version>3.2.0</asciidoctor-maven-plugin.version>
     <jqassistant-asciidoctorj-extensions.version>1.1.0</jqassistant-asciidoctorj-extensions.version>
     <jqassistant-jmolecules-plugin.version>2.1.0-M4</jqassistant-jmolecules-plugin.version>
+    <jqassistant-spring-plugin.version>2.3.0</jqassistant-spring-plugin.version>
   </properties>
   <profiles>
     <profile>
