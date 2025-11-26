@@ -8,6 +8,17 @@ spring:
     name: fullappmaven
   jackson:
     default-property-inclusion: non_absent
+  task:
+    execution:
+      pool:
+        keep-alive: 10s
+        max-size: 16
+        queue-capacity: 100
+      thread-name-prefix: fullappmaven-task-
+    scheduling:
+      pool:
+        size: 2
+      thread-name-prefix: fullappmaven-scheduling-
 server:
   port: 8081
 management:
