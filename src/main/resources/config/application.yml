@@ -24,6 +24,8 @@ spring:
       enabled: false
     restart:
       enabled: false
+  profiles:
+    active: '@spring.profiles.active@'
 server:
   port: 8081
 management:

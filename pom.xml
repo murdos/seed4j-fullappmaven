@@ -140,7 +140,20 @@
     <jib-maven-plugin.version>3.4.6</jib-maven-plugin.version>
     <archunit-junit5.version>1.4.1</archunit-junit5.version>
     <git-commit-id-plugin.version>9.0.2</git-commit-id-plugin.version>
+    <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
+    <spring.profiles.active></spring.profiles.active>
   </properties>
+  <profiles>
+    <profile>
+      <id>local</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+        <spring.profiles.active>local</spring.profiles.active>
+      </properties>
+    </profile>
+  </profiles>
 
   <build>
     <extensions>
@@ -452,6 +465,16 @@
               <includeOnlyProperty>^git.build.(time|version)$</includeOnlyProperty>
             </includeOnlyProperties>
             <verbose>false</verbose>
+          </configuration>
+        </plugin>
+        <plugin>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>${maven-resources-plugin.version}</version>
+          <configuration>
+            <useDefaultDelimiters>false</useDefaultDelimiters>
+            <delimiters>
+              <delimiter>@</delimiter>
+            </delimiters>
           </configuration>
         </plugin>
       </plugins>
