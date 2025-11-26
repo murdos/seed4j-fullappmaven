@@ -9,6 +9,8 @@
     "node": ">=24"
   },
   "scripts": {
+    "test:component": "concurrently -k -s first -n dev,test \"npm run dev\" \"wait-on http://localhost:9000 && cypress open --e2e --config-file src/test/webapp/component/cypress-config.ts\"",
+    "test:component:headless": "concurrently -k -s first -n dev,test \"npm run dev\" \"wait-on http://localhost:9000 && cypress run --headless --config-file src/test/webapp/component/cypress-config.ts\"",
     "build:tikui": "tikui-core build",
     "dev:tikui": "tikui-core serve",
     "build": "npm-run-all build:*",
@@ -29,6 +31,10 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "cypress": "15.6.0",
+    "eslint-plugin-cypress": "5.2.0",
+    "concurrently": "9.2.1",
+    "wait-on": "9.0.1",
     "@prettier/plugin-pug": "3.4.2",
     "sass": "1.93.3",
     "stylelint": "16.25.0",
