@@ -52,5 +52,6 @@ pnpm install
 - [Jpa pages](documentation/jpa-pages.md)
 - [Dev tools](documentation/dev-tools.md)
 - [Application errors](documentation/application-errors.md)
+- [Caffeine](documentation/caffeine.md)
 
 <!-- seed4j-needle-documentation -->
