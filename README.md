@@ -45,5 +45,6 @@ pnpm install
 - [CORS configuration](documentation/cors-configuration.md)
 - [sonar](documentation/sonar.md)
 - [Hexagonal architecture](documentation/hexagonal-architecture.md)
+- [Approval Testing](documentation/approval-testing.md)
 
 <!-- seed4j-needle-documentation -->

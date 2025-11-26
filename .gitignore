@@ -135,3 +135,5 @@ Desktop.ini
 .scannerwork/
 # Maven Wrapper
 !.mvn/wrapper/maven-wrapper.jar
+# Approval Testing
+src/test/resources/**/*.received.txt
