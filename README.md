@@ -57,5 +57,6 @@ pnpm install
 - [Front hexagonal architecture](documentation/front-hexagonal-architecture.md)
 - [JWT basic auth](documentation/jwt-basic-auth.md)
 - [Cucumber](documentation/cucumber.md)
+- [Cucumber authentication](documentation/cucumber-authentication.md)
 
 <!-- seed4j-needle-documentation -->
