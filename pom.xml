@@ -65,6 +65,11 @@
       <optional>true</optional>
     </dependency>
     <dependency>
+      <groupId>net.logstash.logback</groupId>
+      <artifactId>logstash-logback-encoder</artifactId>
+      <version>${logstash-logback-encoder.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
@@ -125,6 +130,7 @@
     <commons-lang3.version>3.19.0</commons-lang3.version>
     <openapi-maven-plugin.version>0.0.27</openapi-maven-plugin.version>
     <openapi-backwards-compat-maven-plugin.version>1.0.3</openapi-backwards-compat-maven-plugin.version>
+    <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
   </properties>
 
   <build>
