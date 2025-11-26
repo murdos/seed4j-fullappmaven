@@ -123,6 +123,7 @@
     <proto-backwards-compatibility.version>1.0.7</proto-backwards-compatibility.version>
     <os-maven-plugin.version>1.7.1</os-maven-plugin.version>
     <commons-lang3.version>3.19.0</commons-lang3.version>
+    <openapi-maven-plugin.version>0.0.27</openapi-maven-plugin.version>
   </properties>
 
   <build>
@@ -364,6 +365,40 @@
             </execution>
           </executions>
         </plugin>
+        <plugin>
+          <groupId>io.github.kbuntrock</groupId>
+          <artifactId>openapi-maven-plugin</artifactId>
+          <version>${openapi-maven-plugin.version}</version>
+          <executions>
+            <execution>
+              <id>generate-openapi-contract</id>
+              <goals>
+                <goal>documentation</goal>
+              </goals>
+            </execution>
+          </executions>
+          <configuration>
+            <apiConfiguration>
+              <library>SPRING_MVC</library>
+            </apiConfiguration>
+            <apis>
+              <api>
+                <filename>openapi-contract.yml</filename>
+                <locations>
+                  <location>com.seed4j.fullappmaven</location>
+                </locations>
+                <tag>
+                  <substitutions>
+                    <sub>
+                      <regex>Resource$</regex>
+                      <substitute />
+                    </sub>
+                  </substitutions>
+                </tag>
+              </api>
+            </apis>
+          </configuration>
+        </plugin>
       </plugins>
     </pluginManagement>
     <plugins>
@@ -476,6 +511,10 @@
       <plugin>
         <groupId>com.salesforce.servicelibs</groupId>
         <artifactId>proto-backwards-compatibility</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>io.github.kbuntrock</groupId>
+        <artifactId>openapi-maven-plugin</artifactId>
       </plugin>
     </plugins>
     <defaultGoal>spring-boot:run</defaultGoal>
