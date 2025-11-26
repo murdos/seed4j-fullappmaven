@@ -9,6 +9,8 @@
     "node": ">=24"
   },
   "scripts": {
+    "e2e": "playwright test --ui --config src/test/webapp/e2e/playwright.config.ts",
+    "e2e:headless": "playwright test --config src/test/webapp/e2e/playwright.config.ts",
     "test:component": "concurrently -k -s first -n dev,test \"npm run dev\" \"wait-on http://localhost:9000 && cypress open --e2e --config-file src/test/webapp/component/cypress-config.ts\"",
     "test:component:headless": "concurrently -k -s first -n dev,test \"npm run dev\" \"wait-on http://localhost:9000 && cypress run --headless --config-file src/test/webapp/component/cypress-config.ts\"",
     "build:tikui": "tikui-core build",
@@ -31,6 +33,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@playwright/test": "1.56.1",
     "cypress": "15.6.0",
     "eslint-plugin-cypress": "5.2.0",
     "concurrently": "9.2.1",
