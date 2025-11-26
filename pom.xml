@@ -98,6 +98,12 @@
       <version>${protobuf.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit-junit5-api</artifactId>
+      <version>${archunit-junit5.version}</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <properties>
@@ -132,6 +138,7 @@
     <openapi-backwards-compat-maven-plugin.version>1.0.3</openapi-backwards-compat-maven-plugin.version>
     <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
     <jib-maven-plugin.version>3.4.6</jib-maven-plugin.version>
+    <archunit-junit5.version>1.4.1</archunit-junit5.version>
   </properties>
 
   <build>
