@@ -46,5 +46,6 @@ pnpm install
 - [sonar](documentation/sonar.md)
 - [Hexagonal architecture](documentation/hexagonal-architecture.md)
 - [Approval Testing](documentation/approval-testing.md)
+- [Property Based Testing](documentation/property-based-testing.md)
 
 <!-- seed4j-needle-documentation -->
