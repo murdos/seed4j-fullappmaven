@@ -56,5 +56,6 @@ pnpm install
 - [Caffeine](documentation/caffeine.md)
 - [Front hexagonal architecture](documentation/front-hexagonal-architecture.md)
 - [JWT basic auth](documentation/jwt-basic-auth.md)
+- [Cucumber](documentation/cucumber.md)
 
 <!-- seed4j-needle-documentation -->
