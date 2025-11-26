@@ -48,5 +48,6 @@ pnpm install
 - [Approval Testing](documentation/approval-testing.md)
 - [Property Based Testing](documentation/property-based-testing.md)
 - [rest-page](documentation/rest-page.md)
+- [Rest pagination](documentation/rest-pagination.md)
 
 <!-- seed4j-needle-documentation -->
