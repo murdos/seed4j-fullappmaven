@@ -1,0 +1,177 @@
+---
+openapi: 3.0.3
+info:
+  title: fullappmaven
+  version: 0.0.1-SNAPSHOT
+servers:
+  - url: ""
+tags:
+  - name: Beers
+  - name: Account
+  - name: Authentication
+paths:
+  /api/account:
+    get:
+      tags:
+        - Account
+      operationId: AccountResource.getAccount
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                description: Information for the authenticated user account
+                $ref: '#/components/schemas/RestAccount'
+      x-operation-name: getAccount
+  /api/authenticate:
+    get:
+      tags:
+        - Authentication
+      operationId: AuthenticationResource.getUsername
+      description: Get the authenticated user username
+      responses:
+        200:
+          description: successful operation
+          content:
+            text/plain:
+              schema:
+                type: string
+      x-operation-name: getUsername
+    post:
+      tags:
+        - Authentication
+      operationId: AuthenticationResource.authorize
+      description: Build an authentication token for the user
+      requestBody:
+        content:
+          application/json:
+            schema:
+              description: Query to authenticate a user
+              $ref: '#/components/schemas/RestAuthenticationQuery'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                description: A JWT token
+                $ref: '#/components/schemas/RestToken'
+      x-operation-name: authorize
+  /api/beers:
+    get:
+      tags:
+        - Beers
+      operationId: BeersResource.getBeers
+      summary: Get all available beers
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                description: Some beers
+                $ref: '#/components/schemas/RestBeers'
+      x-operation-name: getBeers
+    post:
+      tags:
+        - Beers
+      operationId: BeersResource.addBeer
+      summary: Add a beer to the catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              description: A beer to create
+              $ref: '#/components/schemas/RestBeerToCreate'
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                description: A beer
+                $ref: '#/components/schemas/RestBeer'
+      x-operation-name: addBeer
+  /api/beers/{beer-id}:
+    delete:
+      tags:
+        - Beers
+      operationId: BeersResource.removeBeer
+      summary: Remove beer from catalog
+      parameters:
+        - name: beer-id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        200:
+          description: successful operation
+      x-operation-name: removeBeer
+components:
+  schemas:
+    RestAccount:
+      description: Information for the authenticated user account
+      type: object
+      properties:
+        login:
+          type: string
+        authorities:
+          type: array
+          items:
+            type: string
+          uniqueItems: true
+    RestAuthenticationQuery:
+      description: Query to authenticate a user
+      required:
+        - username
+        - password
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        rememberMe:
+          type: boolean
+    RestBeer:
+      description: A beer
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        unitPrice:
+          type: number
+          format: double
+    RestBeerToCreate:
+      description: A beer to create
+      required:
+        - name
+        - unitPrice
+      type: object
+      properties:
+        name:
+          type: string
+        unitPrice:
+          type: number
+          format: double
+    RestBeers:
+      description: Some beers
+      type: object
+      properties:
+        beers:
+          type: array
+          items:
+            description: A beer
+            $ref: '#/components/schemas/RestBeer'
+    RestToken:
+      description: A JWT token
+      type: object
+      properties:
+        idToken:
+          type: string
