@@ -1,10 +1,11 @@
 package com.seed4j.fullappmaven.shared.kipe.application;
 
+import com.seed4j.fullappmaven.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.util.function.Supplier;
+import org.jspecify.annotations.Nullable;
 import org.springframework.security.access.expression.SecurityExpressionRoot;
 import org.springframework.security.access.expression.method.MethodSecurityExpressionOperations;
 import org.springframework.security.core.Authentication;
-import com.seed4j.fullappmaven.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 
 @ExcludeFromGeneratedCodeCoverage(reason = "Spring glue bean")
 class KipeMethodSecurityExpressionRoot extends SecurityExpressionRoot implements MethodSecurityExpressionOperations {
@@ -15,7 +16,7 @@ class KipeMethodSecurityExpressionRoot extends SecurityExpressionRoot implements
   private Object returnObject;
   private Object target;
 
-  public KipeMethodSecurityExpressionRoot(Supplier<Authentication> authentication, AccessEvaluator evaluator) {
+  public KipeMethodSecurityExpressionRoot(Supplier<? extends @Nullable Authentication> authentication, AccessEvaluator evaluator) {
     super(authentication);
     this.evaluator = evaluator;
   }

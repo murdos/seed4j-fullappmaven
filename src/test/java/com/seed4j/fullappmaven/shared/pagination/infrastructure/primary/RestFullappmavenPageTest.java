@@ -1,29 +1,25 @@
 package com.seed4j.fullappmaven.shared.pagination.infrastructure.primary;
 
-import static org.assertj.core.api.Assertions.*;
 import static com.seed4j.fullappmaven.shared.pagination.domain.FullappmavenPagesFixture.*;
+import static org.assertj.core.api.Assertions.*;
 
-import java.util.function.Function;
-import org.junit.jupiter.api.Test;
 import com.seed4j.fullappmaven.JsonHelper;
 import com.seed4j.fullappmaven.UnitTest;
 import com.seed4j.fullappmaven.shared.error.domain.MissingMandatoryValueException;
+import java.util.function.Function;
+import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RestFullappmavenPageTest {
 
   @Test
   void shouldNotConvertWithoutSourcePage() {
-    assertThatThrownBy(() -> RestFullappmavenPage.from(null, source -> "test")).isExactlyInstanceOf(
-      MissingMandatoryValueException.class
-    );
+    assertThatThrownBy(() -> RestFullappmavenPage.from(null, source -> "test")).isExactlyInstanceOf(MissingMandatoryValueException.class);
   }
 
   @Test
   void shouldNotConvertWithoutMappingFunction() {
-    assertThatThrownBy(() -> RestFullappmavenPage.from(page(), null)).isExactlyInstanceOf(
-      MissingMandatoryValueException.class
-    );
+    assertThatThrownBy(() -> RestFullappmavenPage.from(page(), null)).isExactlyInstanceOf(MissingMandatoryValueException.class);
   }
 
   @Test
@@ -56,11 +52,11 @@ class RestFullappmavenPageTest {
     return """
     {"content":["test"],\
     "currentPage":2,\
-    "pageSize":10,\
-    "totalElementsCount":21,\
-    "pagesCount":3,\
+    "hasNext":false,\
     "hasPrevious":true,\
-    "hasNext":false\
+    "pageSize":10,\
+    "pagesCount":3,\
+    "totalElementsCount":21\
     }\
     """;
   }

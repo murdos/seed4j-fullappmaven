@@ -1,8 +1,10 @@
 package com.seed4j.fullappmaven.cucumber.rest;
 
 import static org.assertj.core.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
+import com.seed4j.fullappmaven.UnitTest;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.URI;
@@ -12,7 +14,6 @@ import org.springframework.http.HttpRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpResponse;
-import com.seed4j.fullappmaven.UnitTest;
 
 @UnitTest
 class CucumberRestTestContextUnitTest {

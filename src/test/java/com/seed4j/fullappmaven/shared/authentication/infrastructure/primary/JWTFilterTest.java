@@ -1,8 +1,9 @@
 package com.seed4j.fullappmaven.shared.authentication.infrastructure.primary;
 
 import static org.assertj.core.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.when;
 
+import com.seed4j.fullappmaven.UnitTest;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletResponse;
@@ -21,7 +22,6 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.authentication.TestingAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
-import com.seed4j.fullappmaven.UnitTest;
 
 @UnitTest
 @ExtendWith(MockitoExtension.class)

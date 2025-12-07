@@ -1,11 +1,8 @@
 package com.seed4j.fullappmaven.shared.error.infrastructure.primary;
 
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
 
 import ch.qos.logback.classic.Level;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.context.MessageSource;
 import com.seed4j.fullappmaven.Logs;
 import com.seed4j.fullappmaven.LogsSpy;
 import com.seed4j.fullappmaven.LogsSpyExtension;
@@ -13,6 +10,9 @@ import com.seed4j.fullappmaven.UnitTest;
 import com.seed4j.fullappmaven.shared.error.domain.AssertionErrorType;
 import com.seed4j.fullappmaven.shared.error.domain.AssertionException;
 import com.seed4j.fullappmaven.shared.error_generator.domain.NullElementInCollectionExceptionFactory;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.context.MessageSource;
 
 @UnitTest
 @ExtendWith(LogsSpyExtension.class)

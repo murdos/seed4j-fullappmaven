@@ -1,11 +1,11 @@
 package com.seed4j.fullappmaven.shared.kipe.application;
 
 import static org.assertj.core.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
 
+import com.seed4j.fullappmaven.UnitTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.core.Authentication;
-import com.seed4j.fullappmaven.UnitTest;
 
 @UnitTest
 class AccessContextFactoryTest {

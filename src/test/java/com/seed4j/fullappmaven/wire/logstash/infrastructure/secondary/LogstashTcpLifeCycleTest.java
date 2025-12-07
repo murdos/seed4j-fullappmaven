@@ -1,12 +1,12 @@
 package com.seed4j.fullappmaven.wire.logstash.infrastructure.secondary;
 
+import static com.seed4j.fullappmaven.wire.logstash.infrastructure.secondary.LogstashTcpLifeCycle.ASYNC_LOGSTASH_APPENDER_NAME;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static com.seed4j.fullappmaven.wire.logstash.infrastructure.secondary.LogstashTcpLifeCycle.ASYNC_LOGSTASH_APPENDER_NAME;
 
 import ch.qos.logback.classic.LoggerContext;
 import ch.qos.logback.classic.pattern.ThrowableHandlingConverter;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.seed4j.fullappmaven.UnitTest;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.time.Duration;
@@ -21,7 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.json.JsonTest;
 import org.springframework.boot.test.json.JacksonTester;
 import org.springframework.boot.test.json.ObjectContent;
-import com.seed4j.fullappmaven.UnitTest;
+import tools.jackson.databind.ObjectMapper;
 
 @UnitTest
 @JsonTest

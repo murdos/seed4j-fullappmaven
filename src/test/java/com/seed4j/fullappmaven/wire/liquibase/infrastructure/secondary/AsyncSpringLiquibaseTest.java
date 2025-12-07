@@ -3,6 +3,10 @@ package com.seed4j.fullappmaven.wire.liquibase.infrastructure.secondary;
 import static org.mockito.Mockito.*;
 
 import ch.qos.logback.classic.Level;
+import com.seed4j.fullappmaven.Logs;
+import com.seed4j.fullappmaven.LogsSpy;
+import com.seed4j.fullappmaven.LogsSpyExtension;
+import com.seed4j.fullappmaven.UnitTest;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.Duration;
@@ -13,14 +17,10 @@ import liquibase.exception.LiquibaseException;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.boot.autoconfigure.liquibase.LiquibaseProperties;
+import org.springframework.boot.liquibase.autoconfigure.LiquibaseProperties;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.Environment;
 import org.springframework.mock.env.MockEnvironment;
-import com.seed4j.fullappmaven.Logs;
-import com.seed4j.fullappmaven.LogsSpy;
-import com.seed4j.fullappmaven.LogsSpyExtension;
-import com.seed4j.fullappmaven.UnitTest;
 
 @UnitTest
 @ExtendWith(LogsSpyExtension.class)

@@ -1,8 +1,12 @@
 package com.seed4j.fullappmaven.shared.error.infrastructure.primary;
 
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
 
 import ch.qos.logback.classic.Level;
+import com.seed4j.fullappmaven.Logs;
+import com.seed4j.fullappmaven.LogsSpy;
+import com.seed4j.fullappmaven.LogsSpyExtension;
+import com.seed4j.fullappmaven.UnitTest;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validation;
 import jakarta.validation.constraints.NotNull;
@@ -11,10 +15,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.core.MethodParameter;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import com.seed4j.fullappmaven.Logs;
-import com.seed4j.fullappmaven.LogsSpy;
-import com.seed4j.fullappmaven.LogsSpyExtension;
-import com.seed4j.fullappmaven.UnitTest;
 
 @UnitTest
 @ExtendWith(LogsSpyExtension.class)

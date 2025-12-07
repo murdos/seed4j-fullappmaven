@@ -13,7 +13,7 @@
   <logger name="net.logstash.logback" level="ERROR" />
   <logger name="org.jboss.logging" level="WARN" />
   <logger name="com.tngtech.archunit" level="WARN" />
-  <logger name="org.springframework.security" level="WARN" />
+  <logger name="org.springframework.security" level="TRACE" />
   <logger name="io.swagger.v3.core.converter.ModelConverterContextImpl" level="WARN" />
   <logger name="com.github.dockerjava" level="WARN" />
   <logger name="org.testcontainers" level="WARN" />

@@ -1,5 +1,6 @@
 package com.seed4j.fullappmaven.shared.authentication.infrastructure.primary;
 
+import com.seed4j.fullappmaven.shared.authentication.domain.Role;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import java.nio.charset.StandardCharsets;
@@ -14,7 +15,10 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.web.configurers.CsrfConfigurer;
+import org.springframework.security.config.annotation.web.configurers.FormLoginConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
+import org.springframework.security.config.annotation.web.configurers.HttpBasicConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,7 +27,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.web.filter.CorsFilter;
-import com.seed4j.fullappmaven.shared.authentication.domain.Role;
 
 @Configuration
 @EnableWebSecurity
@@ -45,10 +48,10 @@ class SecurityConfiguration {
   }
 
   @Bean
-  public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+  public SecurityFilterChain filterChain(HttpSecurity http) {
     // @formatter:off
     http
-      .csrf(AbstractHttpConfigurer::disable)
+      .csrf(CsrfConfigurer::disable)
       .addFilterBefore(corsFilter, UsernamePasswordAuthenticationFilter.class)
       .headers(headers -> headers
         .contentSecurityPolicy(csp -> csp.policyDirectives(properties.getContentSecurityPolicy()))
@@ -57,8 +60,8 @@ class SecurityConfiguration {
         .permissionsPolicyHeader(permissions ->
           permissions.policy("camera=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), sync-xhr=()"))
       )
-      .formLogin(AbstractHttpConfigurer::disable)
-      .httpBasic(AbstractHttpConfigurer::disable)
+      .formLogin(FormLoginConfigurer::disable)
+      .httpBasic(HttpBasicConfigurer::disable)
       .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       .authorizeHttpRequests(authz -> authz
         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
@@ -84,9 +87,9 @@ class SecurityConfiguration {
         .anyRequest().authenticated()
       );
 
-      var jwtConfigurer = new JWTConfigurer(authenticationTokenReader());
-      http.with(jwtConfigurer, Customizer.withDefaults());
-      return http.build();
+    var jwtConfigurer = new JWTConfigurer(authenticationTokenReader());
+    http.with(jwtConfigurer, Customizer.withDefaults());
+    return http.build();
     // @formatter:on
   }
 

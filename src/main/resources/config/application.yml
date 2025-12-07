@@ -48,7 +48,7 @@ spring:
     hibernate:
       ddl-auto: none
       naming:
-        implicit-strategy: org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy
+        implicit-strategy: org.springframework.boot.hibernate.SpringImplicitNamingStrategy
         physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
     open-in-view: false
     properties:
@@ -87,13 +87,13 @@ management:
       base-path: /management
       exposure:
         include:
-        - configprops
-        - env
-        - health
-        - info
-        - logfile
-        - loggers
-        - threaddump
+          - configprops
+          - env
+          - health
+          - info
+          - logfile
+          - loggers
+          - threaddump
   info:
     env:
       enabled: true
@@ -112,10 +112,10 @@ application:
         shutdown_grace_period: PT1M
   security:
     jwt-base64-secret: NmE2NDhmMmQ5OWQzYzk4NmE4NjNlMmQzNmU3ZTU4ZDY2MmUxOWEwZGI4YTk4NDY0MTk4MmQyMWZlNDNlM2FjYg==
-    content-security-policy: 'default-src ''self''; frame-src ''self'' data:; script-src
-      ''self'' ''unsafe-inline'' ''unsafe-eval'' https://storage.googleapis.com; style-src
-      ''self'' ''unsafe-inline'' https://fonts.googleapis.com; img-src ''self'' data:;
-      font-src ''self'' data: https://fonts.gstatic.com;'
+    content-security-policy: "default-src 'self'; frame-src 'self' data:; script-src
+      'self' 'unsafe-inline' 'unsafe-eval' https://storage.googleapis.com; style-src
+      'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:;
+      font-src 'self' data: https://fonts.gstatic.com;"
     remember-me-token-validity: P365D
     token-validity: P1D
   cache:

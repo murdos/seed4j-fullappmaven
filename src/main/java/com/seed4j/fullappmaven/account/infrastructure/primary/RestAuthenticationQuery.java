@@ -1,16 +1,16 @@
 package com.seed4j.fullappmaven.account.infrastructure.primary;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder;
+import com.seed4j.fullappmaven.account.domain.AuthenticationQuery;
+import com.seed4j.fullappmaven.account.infrastructure.primary.RestAuthenticationQuery.RestAuthenticationQueryBuilder;
+import com.seed4j.fullappmaven.shared.authentication.domain.Roles;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import com.seed4j.fullappmaven.account.domain.AuthenticationQuery;
-import com.seed4j.fullappmaven.account.infrastructure.primary.RestAuthenticationQuery.RestAuthenticationQueryBuilder;
-import com.seed4j.fullappmaven.shared.authentication.domain.Roles;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonPOJOBuilder;
 
 @JsonDeserialize(builder = RestAuthenticationQueryBuilder.class)
 @Schema(name = "AuthenticationQuery", description = "Query to authenticate a user")

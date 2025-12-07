@@ -4,21 +4,20 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.InstanceOfAssertFactories.type;
 
-import java.net.URISyntaxException;
-import org.springframework.beans.factory.config.YamlPropertiesFactoryBean;
-import org.springframework.core.io.PathResource;
-import java.util.Properties;
+import com.seed4j.fullappmaven.UnitTest;
 import com.zaxxer.hikari.HikariDataSource;
+import java.net.URISyntaxException;
+import java.util.Properties;
 import javax.sql.DataSource;
 import liquibase.integration.spring.SpringLiquibase;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
-import org.springframework.boot.autoconfigure.liquibase.DataSourceClosingSpringLiquibase;
-import org.springframework.boot.autoconfigure.liquibase.LiquibaseProperties;
+import org.springframework.beans.factory.config.YamlPropertiesFactoryBean;
 import org.springframework.boot.jdbc.DataSourceBuilder;
-
-import com.seed4j.fullappmaven.UnitTest;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
+import org.springframework.boot.liquibase.autoconfigure.DataSourceClosingSpringLiquibase;
+import org.springframework.boot.liquibase.autoconfigure.LiquibaseProperties;
+import org.springframework.core.io.PathResource;
 
 @UnitTest
 class SpringLiquibaseUtilTest {
@@ -218,11 +217,11 @@ class SpringLiquibaseUtilTest {
 
   private static Properties testProperties() {
     try {
-        var yaml = new YamlPropertiesFactoryBean();
-        yaml.setResources(
-          new PathResource(SpringLiquibaseUtilTest.class.getClassLoader().getResource("config/application-test.yml").toURI())
-        );
-        return yaml.getObject();
+      var yaml = new YamlPropertiesFactoryBean();
+      yaml.setResources(
+        new PathResource(SpringLiquibaseUtilTest.class.getClassLoader().getResource("config/application-test.yml").toURI())
+      );
+      return yaml.getObject();
     } catch (URISyntaxException exception) {
       throw new Error(exception);
     }

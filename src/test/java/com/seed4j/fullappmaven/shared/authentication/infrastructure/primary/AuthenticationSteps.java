@@ -2,6 +2,7 @@ package com.seed4j.fullappmaven.shared.authentication.infrastructure.primary;
 
 import static org.assertj.core.api.Assertions.*;
 
+import com.seed4j.fullappmaven.shared.authentication.domain.Role;
 import io.cucumber.java.en.Given;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -16,10 +17,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import javax.crypto.SecretKey;
-import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.resttestclient.TestRestTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
-import com.seed4j.fullappmaven.shared.authentication.domain.Role;
 
 public class AuthenticationSteps {
 

@@ -1,10 +1,15 @@
 package com.seed4j.fullappmaven.shared.kipe.application;
 
-import static org.assertj.core.api.Assertions.*;
-import static org.mockito.Mockito.*;
 import static com.seed4j.fullappmaven.shared.kipe.application.TestAuthentications.*;
 import static com.seed4j.fullappmaven.shared.kipe.domain.RolesAccessesFixture.*;
+import static org.assertj.core.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
+import com.seed4j.fullappmaven.UnitTest;
+import com.seed4j.fullappmaven.shared.authentication.application.UnknownAuthenticationException;
+import com.seed4j.fullappmaven.shared.authentication.domain.Username;
+import com.seed4j.fullappmaven.shared.error.domain.MissingMandatoryValueException;
 import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Nested;
@@ -14,17 +19,11 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
-import com.seed4j.fullappmaven.UnitTest;
-import com.seed4j.fullappmaven.shared.authentication.application.UnknownAuthenticationException;
-import com.seed4j.fullappmaven.shared.authentication.domain.Username;
-import com.seed4j.fullappmaven.shared.error.domain.MissingMandatoryValueException;
 
 @UnitTest
 class FullappmavenAuthorizationsTest {
 
-  private static final FullappmavenAuthorizations authorizations = new FullappmavenAuthorizations(
-    List.of(rolesAccesses())
-  );
+  private static final FullappmavenAuthorizations authorizations = new FullappmavenAuthorizations(List.of(rolesAccesses()));
 
   @Nested
   class AllAuthorized {
